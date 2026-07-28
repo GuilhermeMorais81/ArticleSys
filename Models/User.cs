@@ -1,9 +1,18 @@
 namespace ArticleSys.Models;
 
-public class User(string name, string email, string passwordHash, List<Article> articles) : Base
+public class User : Base
 {
-    public string Name { get; set; } = name;
-    public string Email { get; set; } = email;
-    public string PasswordHash { get; set; } = passwordHash;
-    public List<Article> Articles { get; set; } = articles;
+    public User() {}
+    public User(string name, string email, string passwordHash)
+    {
+        Name = name;
+        Email = email;
+        PasswordHash = passwordHash;
+    }
+
+    public string Name { get; set; } = null!;
+    public string Email { get; set; } = null!;
+    public string PasswordHash { get; set; } = null!;
+    public List<Article> Articles { get; set; } = [];
+    public List<Comment> Comments { get; set; } = [];
 }
