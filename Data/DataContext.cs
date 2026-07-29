@@ -5,7 +5,7 @@ using ArticleSys.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-class DataContext : DbContext
+public class DataContext : DbContext
 {
     public DbSet<User> Users { get; set; }
     public DbSet<Article> Articles { get; set; }
