@@ -35,6 +35,11 @@ namespace ArticleSys.Migrations
                         .IsRequired()
                         .HasColumnType("NVARCHAR(MAX)");
 
+                    b.Property<DateTime>("LastUpdate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("SMALLDATETIME")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
                     b.Property<DateTime>("ReleaseDate")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("SMALLDATETIME")
@@ -51,7 +56,10 @@ namespace ArticleSys.Migrations
 
                     b.HasIndex(new[] { "Title" }, "IX_ARTICLE_TITLE");
 
-                    b.ToTable("Article", (string)null);
+                    b.ToTable("Article", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_LAST_UPDATE", "[LastUpdate] >= [ReleaseDate]");
+                        });
                 });
 
             modelBuilder.Entity("ArticleSys.Models.Comment", b =>
