@@ -32,17 +32,18 @@ public class UserRepository : BaseRepository
 
     public Result Update(User newUser)
     {
-        
-        var oldUser = _context.Users.FirstOrDefault(x => x.Id == newUser.Id);
-        if(oldUser is null) return Result.Failure("This user does not exist");
-        if(oldUser.Email != newUser.Email)
-        {
-            if(_context.Users.Any(x => x.Email == newUser.Email))
-                return Result.Failure("The Email is already being used by someone");
-        }
-        _context.Entry(oldUser).CurrentValues.SetValues(newUser);
-        _context.SaveChanges();
-        return Result.Success();
+        if(_context.Users.Any(x => x.Id != newUser.Id && x.Email == newUser.Email))
+            return Result.Failure("Email is already being used by other user");
+
+        int rowsAffected = _context.Users
+            .Where(x => x.Id == newUser.Id)
+            .ExecuteUpdate(x => x
+                .SetProperty(x => x.Name, newUser.Name)
+                .SetProperty(x => x.Email, newUser.Email)
+                .SetProperty(x => x.PasswordHash, newUser.PasswordHash)
+            );
+
+        return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
     }
 
     public Result Delete(Guid id)
@@ -69,6 +70,6 @@ public class UserRepository : BaseRepository
         
         var user = _context.Users.AsNoTracking().FirstOrDefault(x => x.Id == id);
         return user is null ? Result<User>.Failure("User not found") : Result<User>.Success(user);
-        
+ 
     }
 }
