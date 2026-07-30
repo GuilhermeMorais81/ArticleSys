@@ -8,7 +8,7 @@ public class ArticleMap : IEntityTypeConfiguration<Article>
 {
     public void Configure(EntityTypeBuilder<Article> builder)
     {
-        builder.ToTable("Article");
+        builder.ToTable("Article", x => x.HasCheckConstraint("CK_LAST_UPDATE", "[LastUpdate] >= [ReleaseDate]"));
 
         builder.HasKey(x => x.Id);
 
@@ -29,6 +29,11 @@ public class ArticleMap : IEntityTypeConfiguration<Article>
             .HasColumnType("NVARCHAR(MAX)");
         
         builder.HasIndex(x => x.Title, "IX_ARTICLE_TITLE");
+
+        builder.Property(x => x.LastUpdate)
+            .IsRequired()
+            .HasColumnType("SMALLDATETIME")
+            .HasDefaultValueSql("GETUTCDATE()");
 
         builder
             .HasOne(x => x.Author)
