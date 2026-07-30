@@ -64,7 +64,8 @@ namespace ArticleSys.Migrations
 
             modelBuilder.Entity("ArticleSys.Models.Comment", b =>
                 {
-                    b.Property<Guid>("UserId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ArticleId")
@@ -80,9 +81,14 @@ namespace ArticleSys.Migrations
                         .HasColumnType("SMALLDATETIME")
                         .HasDefaultValueSql("GETUTCDATE()");
 
-                    b.HasKey("UserId", "ArticleId");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("ArticleId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Comment", (string)null);
                 });

@@ -1,6 +1,6 @@
 namespace ArticleSys.Models;
 
-public class Comment
+public class Comment : Base
 {
     public Comment() {}
     public Comment(string body, DateTime postDate, Guid articleId, Guid userId)

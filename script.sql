@@ -64,3 +64,18 @@ VALUES (N'20260730131512_add_UpdateDate_column_in_Article', N'10.0.10');
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+ALTER TABLE [Comment] DROP CONSTRAINT [PK_Comment];
+
+ALTER TABLE [Comment] ADD [Id] uniqueidentifier NOT NULL DEFAULT '00000000-0000-0000-0000-000000000000';
+
+ALTER TABLE [Comment] ADD CONSTRAINT [PK_Comment] PRIMARY KEY ([Id]);
+
+CREATE INDEX [IX_Comment_UserId] ON [Comment] ([UserId]);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260730185740_add_surrogate_key_for_comment', N'10.0.10');
+
+COMMIT;
+GO
+

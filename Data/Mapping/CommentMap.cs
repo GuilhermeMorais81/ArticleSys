@@ -10,7 +10,7 @@ public class CommentMap : IEntityTypeConfiguration<Comment>
     {
         builder.ToTable("Comment");
         
-        builder.HasKey(x => new {x.UserId, x.ArticleId});
+        builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Body)
             .IsRequired()
