@@ -53,3 +53,14 @@ VALUES (N'20260728204321_InicialCreate', N'10.0.10');
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+ALTER TABLE [Article] ADD [LastUpdate] SMALLDATETIME NOT NULL DEFAULT (GETUTCDATE());
+
+ALTER TABLE [Article] ADD CONSTRAINT [CK_LAST_UPDATE] CHECK ([LastUpdate] >= [ReleaseDate]);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260730131512_add_UpdateDate_column_in_Article', N'10.0.10');
+
+COMMIT;
+GO
+
