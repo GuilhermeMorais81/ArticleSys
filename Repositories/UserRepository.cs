@@ -25,7 +25,7 @@ public class UserRepository : BaseRepository
     {
         
         var foundUser = _context.Users.AsNoTracking().FirstOrDefault(x => x.Email == email);
-        if(foundUser is null || !BCrypt.Net.BCrypt.Verify(passwd, foundUser.PasswordHash))
+        if(foundUser is null || BCrypt.Net.BCrypt.Verify(passwd, foundUser.PasswordHash))
             return Result.Failure("The password or email is incorrect");
         return Result.Success();
     }

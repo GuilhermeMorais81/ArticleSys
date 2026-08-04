@@ -1,4 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
 using ArticleSys.Data;
 using ArticleSys.Dtos;
 using ArticleSys.Models;
@@ -29,7 +28,7 @@ public class ArticleRepository : BaseRepository
     public Result<Article> Read(Guid id)
     {
         var article = _context.Articles.AsNoTracking().FirstOrDefault(x => x.Id == id);
-        if(article is null) return Result<Article>.Failure("This article does not exist");
+        if(article is null) return (Result<Article>)Result.Failure("This article does not exist");
         return article is null 
             ? Result<Article>.Failure("This article does not exist") : Result<Article>.Success(article);
     }
