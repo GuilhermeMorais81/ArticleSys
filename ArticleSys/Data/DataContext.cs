@@ -15,7 +15,7 @@ public class DataContext : DbContext
         if(!optionsBuilder.IsConfigured)
         {
             IConfigurationRoot config = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
+                .SetBasePath(AppContext.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
                 .Build();
             var connString = config.GetConnectionString("DefaultConnection") 
