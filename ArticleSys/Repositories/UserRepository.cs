@@ -46,6 +46,32 @@ public class UserRepository : BaseRepository
         return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
     }
 
+    public Result UpdateName(Guid id, string newName)
+    {
+        int rowsAffected = _context.Users
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(x => x.SetProperty(x => x.Name, newName));
+        return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
+    }
+
+    public Result UpdateEmail(Guid id, string newEmail)
+    {
+        if(_context.Users.Any(x => x.Id != id && x.Email == newEmail))
+            return Result.Failure("Email is already being used by other user");
+        int rowsAffected = _context.Users
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(x => x.SetProperty(x => x.Email, newEmail));
+        return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
+    }
+
+    public Result UpdatePasswd(Guid id, string newPasswdHash)
+    {
+        int rowsAffected = _context.Users
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(x => x.SetProperty(x => x.PasswordHash, newPasswdHash));
+        return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
+    }
+
     public Result Delete(Guid id)
     {
         if(id == GhostId) return Result.Failure("The Ghost can not be deleted");
