@@ -28,18 +28,33 @@ public class ArticleRepository : BaseRepository
     public Result<Article> Read(Guid id)
     {
         var article = _context.Articles.AsNoTracking().FirstOrDefault(x => x.Id == id);
-        if(article is null) return (Result<Article>)Result.Failure("This article does not exist");
+        if(article is null) return Result<Article>.Failure("This article does not exist");
         return article is null 
             ? Result<Article>.Failure("This article does not exist") : Result<Article>.Success(article);
     }
 
-    public Result Update(Article newArticle)
+    public Result UpdateTitle(Guid id, string title)
     {
-        var foundArticle = _context.Articles.FirstOrDefault(x => x.Id == newArticle.Id);
-        if(foundArticle is null) return Result.Failure("This article does not exist");
-        _context.Articles.Entry(foundArticle).CurrentValues.SetValues(newArticle);
-        _context.SaveChanges();
-        return Result.Success();
+        int rowsAffected = _context.Articles
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(
+                x => x
+                .SetProperty(x => x.Title, title)
+                .SetProperty(x => x.LastUpdate, DateTime.UtcNow)
+            );
+        return rowsAffected == 0 ? Result.Failure("This article does not exist.") : Result.Success();
+    }
+
+    public Result UpdateBody(Guid id, string body)
+    {
+        int rowsAffected = _context.Articles
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(
+                x => x
+                .SetProperty(x => x.Body, body)
+                .SetProperty(x => x.LastUpdate, DateTime.UtcNow)
+            );
+        return rowsAffected == 0 ? Result.Failure("This article does not exist.") : Result.Success();
     }
 
     public Result<IReadOnlyList<ArticleSummary>> ListArticles(int skip = 0, int take = 20)
