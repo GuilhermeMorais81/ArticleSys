@@ -16,18 +16,19 @@ public class Article : Base
     public string Title { get; set; } = null!;
     public DateTime ReleaseDate { get; set; } 
     public string Body { get; set; } = null!;
-    public DateTime LastUpdate { get; private set; }
+    private DateTime _lastUpdate;
     public Guid AuthorId { get; set; }
     public User Author { get; set; } = null!;
     public List<Comment> Comments { get; set; } = [];
 
-    public Result UpdateLastUpdate(DateTime newUpdateDate)
+    public DateTime LastUpdate
     {
-        if(newUpdateDate > ReleaseDate)
+        get => _lastUpdate;
+        set
         {
-            LastUpdate = newUpdateDate;
-            return Result.Success();
+            if(value < ReleaseDate)
+                throw new InvalidDataException("Last Update can not be earlier than release date");
+            _lastUpdate = value;
         }
-        else return Result.Failure("UpdateDate can not be higher than ReleaseDate");
     }
 }
