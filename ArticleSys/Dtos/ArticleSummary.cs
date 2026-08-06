@@ -13,4 +13,9 @@ public record ArticleSummary {
     public string Title { get; set; }
     public DateTime ReleaseDate { get; set; }
     public string AuthorName { get; set; }
+
+    public override string ToString()
+    {
+        return $"{Id} | {Title} | {ReleaseDate} | {AuthorName}";
+    }
 }
