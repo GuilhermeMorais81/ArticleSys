@@ -10,9 +10,9 @@ public class CommentRepository : BaseRepository
 {
     public CommentRepository(DataContext context) : base(context) {}
 
-    public Result Add(Guid articleId, Comment comment)
+    public Result Add(Comment comment)
     {
-        if(!_context.Articles.Any(x => x.Id == articleId)) return Result.Failure("Article not found");
+        if(!_context.Articles.Any(x => x.Id == comment.ArticleId)) return Result.Failure("Article not found");
         _context.Comments.Add(comment);
         _context.SaveChanges();
         return Result.Success();
