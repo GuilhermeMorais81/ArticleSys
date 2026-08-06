@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ArticleSys.Tests/ArticleSys.Tests.csproj" />
+  <Project Path="ArticleSys/ArticleSys.csproj" />
+</Solution>
