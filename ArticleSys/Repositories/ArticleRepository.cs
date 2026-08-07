@@ -18,17 +18,15 @@ public class ArticleRepository : BaseRepository
     }
     public Result Delete(Guid id)
     {
-        var article = _context.Articles.FirstOrDefault(x => x.Id == id);
-        if(article is null) return Result.Failure("This article does not exist");
-        _context.Articles.Remove(article);
-        _context.SaveChanges();
-        return Result.Success();
+        var rowsAffected = _context.Articles
+            .Where(x => x.Id == id)
+            .ExecuteDelete();
+        return rowsAffected > 0 ? Result.Success() : Result.Failure("This article does not exist");
     }
 
     public Result<Article> Read(Guid id)
     {
         var article = _context.Articles.AsNoTracking().FirstOrDefault(x => x.Id == id);
-        if(article is null) return Result<Article>.Failure("This article does not exist");
         return article is null 
             ? Result<Article>.Failure("This article does not exist") : Result<Article>.Success(article);
     }
