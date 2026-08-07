@@ -2,7 +2,7 @@ namespace ArticleSys.Models;
 
 public class Comment : Base
 {
-    public Comment() {}
+    private Comment() {}
     public Comment(string body, DateTime postDate, Guid articleId, Guid userId)
     {
         Body = body;

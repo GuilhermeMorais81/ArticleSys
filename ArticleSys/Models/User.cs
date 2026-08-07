@@ -2,7 +2,7 @@ namespace ArticleSys.Models;
 
 public class User : Base
 {
-    public User() {}
+    private User() {}
     public User(string name, string email, string passwordHash)
     {
         Name = name;

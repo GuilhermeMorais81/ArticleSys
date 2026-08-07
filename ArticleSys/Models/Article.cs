@@ -4,7 +4,7 @@ namespace ArticleSys.Models;
 
 public class Article : Base
 {
-    public Article() {}
+    private Article() {}
     public Article(string title, DateTime releaseDate, string body, DateTime lastUpdate, Guid authorId)
     {
         Title = title;
