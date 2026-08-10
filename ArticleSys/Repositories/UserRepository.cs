@@ -30,22 +30,6 @@ public class UserRepository : BaseRepository
         return Result.Success();
     }
 
-    public Result Update(User newUser)
-    {
-        if(_context.Users.Any(x => x.Id != newUser.Id && x.Email == newUser.Email))
-            return Result.Failure("Email is already being used by other user");
-
-        int rowsAffected = _context.Users
-            .Where(x => x.Id == newUser.Id)
-            .ExecuteUpdate(x => x
-                .SetProperty(x => x.Name, newUser.Name)
-                .SetProperty(x => x.Email, newUser.Email)
-                .SetProperty(x => x.PasswordHash, newUser.PasswordHash)
-            );
-
-        return rowsAffected == 0 ? Result.Failure("This user does not exist.") : Result.Success();
-    }
-
     public Result UpdateName(Guid id, string newName)
     {
         int rowsAffected = _context.Users
@@ -92,10 +76,8 @@ public class UserRepository : BaseRepository
     }
 
     public Result<User> Read(Guid id)
-    {
-        
+    { 
         var user = _context.Users.AsNoTracking().FirstOrDefault(x => x.Id == id);
         return user is null ? Result<User>.Failure("User not found") : Result<User>.Success(user);
- 
     }
 }
