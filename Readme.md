@@ -39,7 +39,7 @@ Para esse projeto, foi utilizado o Microsoft SQL Server como DBMS. O arquivo `sc
 >    dotnet tool install --global dotnet-ef
 >    ```
 
-- 5. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.json` e cole esse codigo:
+- 5. Crie um arquivo no diretorio do projeto `ArticleSys`(subdiretorio do diretorio raiz) chamado `appsettings.json` e cole esse codigo:
 >```json
 >{
 >    "ConnectionStrings": {
@@ -61,11 +61,38 @@ Em seguida, preencha seu nome de usuario e sua senha na connection string presen
 
 - 8. Criar o banco de dados
 >``` bash
->   dotnet ef database update
+>   dotnet ef database update --project ArticleSys
 >```
-Apartir disso, o banco de dados já deve ter sido criado
+Apartir disso, o banco de dados já deve ter sido criado 
 
---- 
+## Como testar
+
+- Caso esteja interessado em testar os metodos contidos no projeto, é possivel utiliza-los no arquivo `Program.cs`, presente no diretorio ArticleSys. Esse é um exemplo de teste:
+
+>````Csharp
+>    var user = new User("Alan !turing", "newturing@email", "test");
+>    var context = new DataContext();
+>    var userRepo = new UserRepository(context);
+>    var artRepo = new ArticleRepository(context);
+>    var resultSaveUser = userRepo.Save(user);
+>    if(resultSaveUser.IsSucess)
+>    {
+>        var article = new Article("What is the Turing machine", DateTime.UtcNow, "Some body context", DateTime.UtcNow, user.Id);
+>        var resultSaveArticle = artRepo.Save(article);
+>        if(resultSaveArticle.IsSucess)
+>        {
+>            context.SaveChanges();
+>            Console.WriteLine("sucess");
+>        }
+>        else Console.WriteLine(resultSaveArticle.ErrorMsg);
+>    }
+>    else Console.WriteLine(resultSaveUser.ErrorMsg);
+>```` 
+
+- Após isso, basta executar com esse commando:
+>``` bash
+>   dotnet run --project ArticleSys
+>```
 
 ## Docs
 
