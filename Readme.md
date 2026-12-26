@@ -100,7 +100,7 @@ O repositorio também inclui uma pasta `docs`, onde existem 2 diagramas UML usad
 
 ## Contribuição
 
-Caso você deseje reportar um bug, possiveis funcionalidades novas ou fazer comentarios relevantes relacionados ao projeto, pode me contatar pelo email registrado em meu perfil.
+Caso você deseje reportar um bug, possiveis funcionalidades novas ou fazer comentarios relevantes relacionados ao sistema, sinta-se a vontade em abrir um issue nesse repositorio.
 
 ## Licenças
 
